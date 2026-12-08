@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>FIRMIN LE VISIONNAIRE X</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #07111f;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .app {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #101f32;
+      border: 1px solid #263b55;
+      border-radius: 18px;
+    }
+    h1 { color: #39d9a3; text-align: center; }
+    p { color: #bdc9d8; line-height: 1.6; }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    input {
+      background: #07111f;
+      color: white;
+      border: 1px solid #52647a;
+    }
+    button {
+      background: #39d9a3;
+      color: #07111f;
+      border: 0;
+      font-weight: bold;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #07111f;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>FIRMIN LE VISIONNAIRE X</h1>
+    <p>Ton assistant intelligent d'analyse et de pronostics football.</p>
+    <p>Entre deux équipes pour préparer une analyse.</p>
+
+    <input id="home" placeholder="Équipe à domicile">
+    <input id="away" placeholder="Équipe à l'extérieur">
+
+    <button onclick="analyze()">Préparer mon analyse</button>
+
+    <div id="result"></div>
+    <p>Les pronostics sont des estimations statistiques, jamais des certitudes.</p>
+  </main>
+
+  <script>
+    function analyze() {
+      const home = document.getElementById("home").value.trim();
+      const away = document.getElementById("away").value.trim();
+      const result = document.getElementById("result");
+
+      if (!home || !away) {
+        alert("Entre le nom des deux équipes.");
+        return;
+      }
+
+      result.style.display = "block";
+      result.innerHTML =
+        "<strong>Match :</strong> " + escapeText(home) +
+        " contre " + escapeText(away) +
+        "<p>Analyse prête à être connectée aux données football et à l'intelligence artificielle.</p>";
+    }
+
+    function escapeText(value) {
+      return value.replace(/[&<>"']/g, function(c) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+      });
+    }
+  </script>
+</body>
+</html>
