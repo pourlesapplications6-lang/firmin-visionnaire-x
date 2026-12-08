@@ -77,10 +77,10 @@ app.post("/analyze", async (req, res) => {
   } catch (error) {
     console.error("Erreur analyse :", error);
     res.status(500).json({
-      error: "Une erreur est survenue pendant l'analyse."
+      error: error.message || "Erreur inconnue",
+      status: error.status || 500
     });
   }
-});
 
 const PORT = process.env.PORT || 3000;
 
