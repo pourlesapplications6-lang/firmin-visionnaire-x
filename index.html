@@ -91,5 +91,78 @@
       });
     }
   </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const champs = document.querySelectorAll("input");
+  const domicile = [...champs].find(e =>
+    e.placeholder.includes("domicile")
+  );
+  const exterieur = [...champs].find(e =>
+    e.placeholder.includes("extérieur")
+  );
+
+  const bouton = [...document.querySelectorAll("button")]
+    .find(b => b.textContent.includes("Préparer mon analyse"));
+
+  if (!domicile || !exterieur || !bouton) {
+    console.error("Formulaire introuvable");
+    return;
+  }
+
+  bouton.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const homeTeam = domicile.value.trim();
+    const awayTeam = exterieur.value.trim();
+
+    if (!homeTeam || !awayTeam) {
+      alert("Entre les deux équipes.");
+      return;
+    }
+
+    bouton.disabled = true;
+    bouton.textContent = "Analyse en cours...";
+
+    let resultat = document.getElementById("resultat-firmin");
+
+    if (!resultat) {
+      resultat = document.createElement("div");
+      resultat.id = "resultat-firmin";
+      bouton.parentNode.appendChild(resultat);
+    }
+
+    resultat.textContent = "FIRMIN LE VISIONNAIRE X prépare son analyse...";
+
+    try {
+      const reponse = await fetch(
+        "https://firmin-visionnaire-x-api.onrender.com/analyze",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            homeTeam,
+            awayTeam
+          })
+        }
+      );
+
+      const donnees = await reponse.json();
+
+      if (!reponse.ok) {
+        throw new Error(donnees.error || "Erreur du serveur.");
+      }
+
+      resultat.textContent = donnees.analysis;
+    } catch (erreur) {
+      resultat.textContent = "Impossible de réaliser l'analyse : " + erreur.message;
+    } finally {
+      bouton.disabled = false;
+      bouton.textContent = "Préparer mon analyse";
+    }
+  });
+});
+</script>
 </body>
 </html>
